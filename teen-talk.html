@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teen Talk at Home: A Parent Guide for Hiba</title>
+<style>
+  :root {
+    --ink: #1a2332;
+    --ink-soft: #3d4a5c;
+    --paper: #fafaf7;
+    --paper-warm: #f3ede0;
+    --accent: #2d5f3f;
+    --accent-soft: #e8f0ea;
+    --hiba: #fef6e4;
+    --hiba-border: #e8c97a;
+    --hiba-label: #8a6a1a;
+    --read-aloud: #eaf2f6;
+    --read-aloud-border: #5b8aa8;
+    --read-aloud-label: #2c5871;
+    --share: #ecf3ed;
+    --share-border: #5e9070;
+    --share-label: #2d5f3f;
+    --parent: #f0eee8;
+    --parent-border: #b6ad95;
+    --parent-label: #5a4f30;
+    --rule: #d8d2c4;
+    --quote: #f7f4ec;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Charter", "Iowan Old Style", "Georgia", serif;
+    font-size: 18px;
+    line-height: 1.65;
+  }
+
+  .layout {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 48px 32px 96px;
+  }
+
+  header.cover {
+    text-align: center;
+    padding: 64px 24px 56px;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 48px;
+  }
+
+  header.cover h1 {
+    font-size: 38px;
+    margin: 0 0 12px;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+  }
+
+  header.cover .sub {
+    color: var(--ink-soft);
+    font-style: italic;
+    font-size: 19px;
+    margin: 0;
+  }
+
+  header.cover .meta {
+    margin-top: 24px;
+    font-size: 14px;
+    color: var(--ink-soft);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  h2 {
+    font-size: 28px;
+    margin: 56px 0 12px;
+    line-height: 1.25;
+    letter-spacing: -0.005em;
+  }
+
+  p { margin: 0 0 14px; }
+
+  a { color: var(--accent); }
+
+  .toc {
+    background: var(--paper-warm);
+    padding: 28px 32px;
+    border-radius: 8px;
+    margin-bottom: 48px;
+  }
+
+  .toc h2 {
+    margin: 0 0 16px;
+    font-size: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-soft);
+  }
+
+  .toc ol {
+    margin: 0;
+    padding-left: 20px;
+    columns: 2;
+    column-gap: 32px;
+  }
+
+  .toc li {
+    margin-bottom: 6px;
+    break-inside: avoid;
+  }
+
+  .toc a {
+    text-decoration: none;
+    color: var(--ink);
+  }
+
+  .toc a:hover { text-decoration: underline; }
+
+  .session {
+    margin: 72px 0 48px;
+    padding-top: 48px;
+    border-top: 2px solid var(--rule);
+  }
+
+  .session-meta {
+    font-size: 13px;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 4px;
+  }
+
+  /* Section blocks share a common look, color varies */
+  .block {
+    padding: 22px 28px;
+    margin: 22px 0;
+    border-radius: 6px;
+    border-left: 4px solid;
+  }
+
+  .block .label-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+
+  .badge {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 12px;
+    white-space: nowrap;
+  }
+
+  .section-title {
+    font-size: 17px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  /* Hiba pre-read */
+  .pre-read {
+    background: var(--hiba);
+    border-color: var(--hiba-border);
+  }
+  .pre-read .badge {
+    background: var(--hiba-border);
+    color: white;
+  }
+  .pre-read .section-title { color: var(--hiba-label); }
+
+  /* Parent only */
+  .parent-only {
+    background: var(--parent);
+    border-color: var(--parent-border);
+  }
+  .parent-only .badge {
+    background: var(--parent-border);
+    color: white;
+  }
+  .parent-only .section-title { color: var(--parent-label); }
+
+  /* Read aloud (open together) */
+  .read-aloud {
+    background: var(--read-aloud);
+    border-color: var(--read-aloud-border);
+  }
+  .read-aloud .badge {
+    background: var(--read-aloud-border);
+    color: white;
+  }
+  .read-aloud .section-title { color: var(--read-aloud-label); }
+
+  /* Share with Hiba (Islamic teaching) */
+  .share-with {
+    background: var(--share);
+    border-color: var(--share-border);
+  }
+  .share-with .badge {
+    background: var(--share-border);
+    color: white;
+  }
+  .share-with .section-title { color: var(--share-label); }
+
+  .conversation {
+    background: white;
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--accent);
+    border-radius: 6px;
+    padding: 22px 28px;
+    margin: 22px 0;
+  }
+  .conversation .label-row { margin-bottom: 12px; }
+  .conversation .badge {
+    background: var(--accent);
+    color: white;
+  }
+  .conversation .section-title { color: var(--accent); }
+
+  .closing {
+    background: var(--accent-soft);
+    padding: 22px 28px;
+    border-radius: 6px;
+    margin: 22px 0;
+    border-left: 4px solid var(--accent);
+  }
+  .closing .label-row { margin-bottom: 12px; }
+  .closing .badge {
+    background: var(--accent);
+    color: white;
+  }
+  .closing .section-title { color: var(--accent); }
+
+  blockquote {
+    margin: 14px 0;
+    padding: 14px 22px;
+    background: var(--quote);
+    border-left: 3px solid var(--accent);
+    font-style: italic;
+    color: var(--ink-soft);
+    border-radius: 2px;
+  }
+
+  blockquote p:last-child { margin-bottom: 0; }
+
+  blockquote .ref {
+    display: block;
+    margin-top: 8px;
+    font-style: normal;
+    font-size: 14px;
+    color: var(--ink-soft);
+    letter-spacing: 0.05em;
+  }
+
+  ol.questions, ul.bullets {
+    padding-left: 22px;
+    margin: 8px 0 8px;
+  }
+
+  ol.questions li, ul.bullets li {
+    margin-bottom: 10px;
+  }
+
+  .block p:last-child, .conversation p:last-child, .closing p:last-child { margin-bottom: 0; }
+
+  .intro-card {
+    background: var(--paper-warm);
+    padding: 28px 32px;
+    border-radius: 8px;
+    margin: 24px 0;
+  }
+
+  .intro-card h3 {
+    margin: 0 0 16px;
+    font-size: 18px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .legend {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  .legend-row {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    font-size: 16px;
+  }
+
+  .legend-row .badge { flex-shrink: 0; margin-top: 2px; }
+
+  .back-to-top {
+    text-align: right;
+    margin-top: 24px;
+    font-size: 14px;
+  }
+
+  .back-to-top a {
+    text-decoration: none;
+    color: var(--ink-soft);
+  }
+
+  .footer-note {
+    margin-top: 96px;
+    padding-top: 32px;
+    border-top: 1px solid var(--rule);
+    font-size: 14px;
+    color: var(--ink-soft);
+    text-align: center;
+  }
+
+  /* Tablet/mobile */
+  @media (max-width: 700px) {
+    body { font-size: 17px; }
+    .layout { padding: 32px 20px 64px; }
+    header.cover h1 { font-size: 30px; }
+    header.cover { padding: 32px 12px 28px; margin-bottom: 32px; }
+    .toc ol { columns: 1; }
+    h2 { font-size: 24px; }
+    .block, .conversation, .closing { padding: 18px 20px; }
+    blockquote { padding: 14px 18px; }
+    .section-title { font-size: 15px; }
+  }
+
+  /* Print */
+  @media print {
+    body { background: white; font-size: 12pt; }
+    .layout { padding: 0; max-width: none; }
+    .session { page-break-before: always; }
+    .toc { page-break-after: always; }
+    .back-to-top { display: none; }
+    a { color: inherit; text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+<div class="layout" id="top">
+
+<header class="cover">
+  <h1>Teen Talk at Home</h1>
+  <p class="sub">A Guide for Hiba</p>
+  <p class="meta">12 Sessions &middot; 15 to 20 minutes each</p>
+</header>
+
+<nav class="toc">
+  <h2>Jump to a Session</h2>
+  <ol>
+    <li><a href="#s1">Introduction and Values</a></li>
+    <li><a href="#s2">Anatomy and Conception</a></li>
+    <li><a href="#s3">Identities</a></li>
+    <li><a href="#s4">Consent and Decision Making</a></li>
+    <li><a href="#s5">Birth Control</a></li>
+    <li><a href="#s6">Pregnancy Options</a></li>
+    <li><a href="#s7">STIs and Health</a></li>
+    <li><a href="#s8">Relationships</a></li>
+    <li><a href="#s9">Body Image</a></li>
+    <li><a href="#s10">Sexual Safety</a></li>
+    <li><a href="#s11">Communication and Decision Making</a></li>
+    <li><a href="#s12">Review and Closing</a></li>
+  </ol>
+</nav>
+
+<section class="intro-card">
+  <h3>How to use this guide</h3>
+  <p>Each session is designed for one sitting of about 15 to 20 minutes. Twelve sessions, one per day, take roughly two weeks. You can space them out longer if you want.</p>
+  <p>Each session has color-coded blocks so it's clear who reads what:</p>
+  <div class="legend">
+    <div class="legend-row"><span class="badge" style="background: var(--hiba-border); color: white;">For Hiba</span><span>She reads this on her own, ideally 5 to 10 minutes before you sit down together. A separate Hiba-only file is also available to share with her directly.</span></div>
+    <div class="legend-row"><span class="badge" style="background: var(--parent-border); color: white;">Parent Only</span><span>Your prep. Read these silently before the session starts. They give you context and help you prepare.</span></div>
+    <div class="legend-row"><span class="badge" style="background: var(--read-aloud-border); color: white;">With Hiba</span><span>Read aloud to her or talk through together. These are the parts of the session you do with her.</span></div>
+  </div>
+</section>
+
+<section class="intro-card">
+  <h3>Before you begin</h3>
+  <p><strong>Tone over content.</strong> The single biggest predictor of whether Hiba comes back to you with hard questions later is whether she feels safe right now. Warmth wins.</p>
+  <p><strong>Listen more than you talk.</strong> The questions are open-ended on purpose. Resist the urge to correct or finish her thoughts. Even if she says something that surprises you, hear her out before you respond.</p>
+  <p><strong>"I don't know" is a great answer.</strong> If she asks you something you don't know, say so. Look it up together later. Modeling humility teaches her how to learn.</p>
+  <p><strong>If she pushes back, that's good.</strong> A 12-year-old who tests ideas with you is a 12-year-old who's safe at home. Don't shut it down. Stay curious about her thinking.</p>
+  <p><strong>No phones, no distractions.</strong> Sit somewhere comfortable, with tea or a snack. The setting signals that this matters.</p>
+  <p><strong>Open with Bismillah, close with a dua.</strong> A simple frame for every session.</p>
+</section>
+
+<!-- ============== SESSION 1 ============== -->
+<article class="session" id="s1">
+  <p class="session-meta">Session 1 &middot; 15 to 20 minutes</p>
+  <h2>Introduction and Values</h2>
+
+  <div class="block pre-read">
+    <div class="label-row"><span class="badge">For Hiba</span><span class="section-title">Read This First</span></div>
+    <p>Salaam, Hiba. Over the next two weeks, I'm going to do twelve short conversations with you. Each one is about something you're hearing about at school, and I want to talk about it with you first, in a way that fits with our deen.</p>
+    <p>Today's topic is values: what they are, and where we get them from. Before we sit down, take one minute and think about: What's something you really care about? Where do you think that came from?</p>
+    <p>One promise from me: there's no test, no wrong answer, and any question you have is one I want to hear.</p>
+  </div>
+
+  <div class="block parent-only">
+    <div class="label-row"><span class="badge">Parent Only</span><span class="section-title">Your Prep</span></div>
+    <p><strong>What the school covers:</strong> Day 1 of Teen Talk covers group norms, then asks "what are values?" and "where do we get our values?" with sources like family, religion, friends, culture, and media listed equally. The lesson then introduces local clinics where minors can get reproductive health services, and tells students that parents' permission is not required for those services.</p>
+    <p><strong>Where the views differ:</strong> The school puts religion as one input among many, with the student as the final decider. Islam frames Allah's guidance as the anchor and family as the closest support. The school tells students they can access reproductive services without parents knowing. Your stance is different: you're always her first call.</p>
+  </div>
+
+  <div class="block read-aloud">
+    <div class="label-row"><span class="badge">With Hiba</span><span class="section-title">Open Together &middot; Read aloud</span></div>
+    <p>Hiba, this whole series isn't about lecturing you. It's about us getting to talk about big things together, things that matter, things you'll keep thinking about as you grow up. I trust you. I want to hear what you actually think, even when it's different from what I think. Bismillah, let's start.</p>
+  </div>
+
+  <div class="block share-with">
+    <div class="label-row"><span class="badge">With Hiba</span><span class="section-title">Share This With Her</span></div>
+    <p>Hiba, in Islam, our values come from a clear source. The Qur'an, and the example of the Prophet (peace be upon him). That doesn't mean we ignore wisdom from family, teachers, friends, or culture. We learn from many places. But when something is unclear, or when sources disagree, we anchor in revelation. That's our compass.</p>
+    <p>Family is also central in Islam. Allah commands kindness to parents many, many times in the Qur'an. Listen to this:</p>
+    <blockquote>
+      <p>"Your Lord has decreed that you worship none but Him, and that you be kind to parents. Whether one or both of them attain old age in your life, say not to them a word of contempt, nor repel them, but address them in terms of honor."</p>
+      <span class="ref">Surah Al-Isra 17:23</span>
+    </blockquote>
+    <p>Notice how Allah connects worshipping Him with being kind to parents in the same sentence. That tells us how seriously He takes the family bond. Family isn't an obstacle in Islam, it's the foundation.</p>
+  </div>
+
+  <div class="conversation">
+    <div class="label-row"><span class="badge">With Hiba</span><span class="section-title">Conversation</span></div>
+    <ol class="questions">
+      <li>What are three things that matter most to you, and where do you think they came from?</li>
+      <li>If you and a friend disagree about whether something is okay, how do you decide who's right?</li>
+      <li>Is there anything you might feel embarrassed to come to me about? What could I do to make that easier?</li>
+    </ol>
+  </div>
+
+  <div class="closing">
+    <div class="label-row"><span class="badge">Closing</span><span class="section-title">Reflect &middot; Dua</span></div>
+    <p>Make a small pact tonight: whatever Hiba ever brings you, your first response will be "thank you for telling me," before anything else. Then close with a short dua asking Allah to guide your family in every conversation ahead.</p>
+  </div>
+  <p class="back-to-top"><a href="#top">Back to top</a></p>
+</article>
+
+<!-- ============== SESSION 2 ============== -->
+<article class="session" id="s2">
+  <p class="session-meta">Session 2 &middot; 15 to 20 minutes</p>
+  <h2>Anatomy and Conception</h2>
+
+  <div class="block pre-read">
+    <div class="label-row"><span class="badge">For Hiba</span><span class="section-title">Read This First</span></div>
+    <p>Salaam, Hiba. Today's topic is how Allah designed our bodies and how new life begins. This might feel a little awkward, and that's okay. Bodies are something Allah created with care, and learning about them is part of understanding His creation.</p>
+    <p>Here's a thought to bring with you: the Qur'an actually describes how a baby develops, in Surah Al-Mu'minun. That description was revealed 1400 years ago, and modern science describes the same stages today.</p>
+    <p>Before we talk, think about: What's something about how the body works that fascinates you?</p>
+  </div>
+
+  <div class="block parent-only">
+    <div class="label-row"><span class="badge">Parent Only</span><span class="section-title">Your Prep</span></div>
+    <p><strong>What the school covers:</strong> School Day 2 covers male and female reproductive anatomy, fertilization, conception, pregnancy, and fetal development. It includes the PBS film Life's Greatest Miracle showing a live birth, plus Amaze videos on puberty topics like body odor, menstruation, and period hygiene.</p>
+    <p><strong>Where the views differ:</strong> The medical content itself is largely fine. The Islamic frame adds two things the school won't: the body is sacred and meant to be guarded with hayya (modesty), and reproduction is meant to happen inside marriage, where children grow up knowing both parents.</p>
+  </div>
+
+  <div class="block read-aloud">
+    <div class="label-row"><span class="badge">With Hiba</span><span class="section-title">Open Together &middot; Read aloud</span></div>
+    <p>Hiba, today's topic is how Allah designed our bodies, and how new life begins. It might feel a little weird at first, and that's normal. Bodies aren't taboo in Islam, they're amazing. Allah's design is what we're going to look at, with a sense of wonder, not awkwardness.</p>
+  </div>
+
+  <div class="block share-with">
+    <div class="label-row"><span class="badge">With Hiba</span><span class="section-title">Share This With Her</span></div>
+    <p>Hiba, here's something that might surprise you. The Qur'an, revealed 1400 years ago, describes how a baby develops stage by stage. Listen:</p>
+    <blockquote>
+      <p>"We created man from an extract of clay. Then We placed him as a drop of fluid in a safe lodging. Then We made the drop into a clinging form, and made the clinging form into a lump of flesh, and made the lump of flesh into bones, and We covered those bones with flesh. Then We made of him a new creation. So blessed is Allah, the best of creators."</p>
+      <span class="ref">Surah Al-Mu'minun 23:12-14</span>
+    </blockquote>
+    <p>Did you catch that? A drop, then a clinging form, then a lump of flesh, then bones, then flesh on the bones, then a new creation. Today, doctors describe almost exactly the same stages. That tells us something powerful: Allah designed us with intention, and He knew the details before any human discovered them.</p>
+    <p>So when you learn about anatomy and how reproduction works, you're learning about Allah's design. Your body is an amanah, a trust from Allah. Surah At-Tin says Allah created humans "in the best of stature." Knowing your body, caring for it, and guarding it with hayya, with modesty, that's all part of being a responsible Muslim.</p>
+  </div>
+
+  <div class="conversation">
+    <div class="label-row"><span class="badge">With Hiba</span><span class="section-title">Conversation</span></div>
+    <ol class="questions">
+      <li>The Qur'an describes how a baby develops, and modern science agrees. What does that tell you about our deen?</li>
+      <li>What does it mean that your body is an "amanah" from Allah? What changes when you think of it that way?</li>
+      <li>If a friend asked you something embarrassing about your body, what would you say?</li>
+    </ol>
+  </div>
+
+  <div class="closing">
+    <div class="label-row"><span class="badge">Closing</span><span class="section-title">Reflect &middot; Dua</span></div>
+    <p>Read Surah At-Tin 95:4 together one more time. Make a short dua of gratitude: "Alhamdulillah for our bodies, ya Allah, help us guard this trust well."</p>
+  </div>
+  <p class="back-to-top"><a href="#top">Back to top</a></p>
+</article>
+
+<!-- ============== SESSION 3 ============== -->
+<article class="session" id="s3">
+  <p class="session-meta">Session 3 &middot; 15 to 20 minutes &middot; Heavier topic</p>
+  <h2>Identities</h2>
+
+  <div class="block pre-read">
+    <div class="label-row"><span class="badge">For Hiba</span><span class="section-title">Read This First</span></div>
+    <p>Salaam, Hiba. Today's topic is harder, and I want to take this one slowly with you. At school, kids are being taught about gender identity and sexual orientation in a way that's different from how Islam frames it.</p>
+    <p>One thing I want you to know going in: Islam teaches respect for every single person. We don't make fun of anyone, we don't bully anyone, and we don't look down on anyone. At the same time, I want you to understand what Allah teaches and why.</p>
+    <p>Don't worry about figuring this all out before we talk. Just come with whatever questions you have.</p>
+  </div>
+
+  <div class="block parent-only">
+    <div class="label-row"><span class="badge">Parent Only</span><span class="section-title">Your Prep</span></div>
+    <p><strong>What the school covers:</strong> School Day 3 teaches four identities: biological sex, gender identity, gender expression, and sexual orientation. Lesson includes videos about being intersex and being transgender. The framing presents same-sex orientation as one of multiple normal orientations to be affirmed, and gender identity as separable from biological sex.</p>
+    <p><strong>Where the views differ:</strong> The school presents all gender identities and sexual orientations as equally valid, to be affirmed. Islam teaches Allah's design is male and female, that marriage is between a man and a woman, and that same-sex romantic relationships are not what Allah has blessed. Hiba can disagree with someone's choices and still be kind, respectful, and a good friend or classmate. No bullying, no mocking, but also no pretending to agree with what Islam doesn't.</p>
+  </div>
+
+  <div class="block read-aloud">
+    <div class="label-row"><span class="badge">With Hiba</span><span class="section-title">Open Together &middot; Read aloud</span></div>
+    <p>Hiba, before anything else: every person Allah created has dignity. We don't talk about anyone with mockery or hate. That's not who we are. At the same time, Islam has clear teachings about how Allah created us, male and female, and what relationships He has blessed. Today we're going to talk about both: how to respect everyone, and what Islam actually teaches.</p>
+  </div>
+
+  <div class="block share-with">
+    <div class="label-row"><span class="badge">With Hiba</span><span class="section-title">Share This With Her</span></div>
+    <p>Hiba, this is a topic where Islam has clear teachings, and where we also want to know how to treat people with kindness. Both at the same time.</p>
+    <p>First, Allah created humans male and female. Listen:</p>
+    <blockquote>
+      <p>"And that He creates the two mates, the male and the female."</p>
+      <span class="ref">Surah An-Najm 53:45</span>
+    </blockquote>
+    <p>That's part of His design. Marriage in Islam is between a man and a woman, and that's the only place for romantic relationships in our deen. The story of the people of Lut in the Qur'an addresses this directly.</p>
+    <p>Now, here's something important. Sometimes people experience feelings or struggles that don't match Allah's design. Maybe attractions they didn't choose. Maybe confusion about identity. Islam is gentle here. The feelings themselves aren't sinful. What we do with them, what we act on, that's where Islam draws lines. There's also a hadith where the Prophet (peace be upon him) discouraged men from imitating women and women from imitating men, meaning intentional cross-gender presentation. And classical fiqh has special provisions for intersex (khuntha) people, treating those situations with care.</p>
+    <p>So your job has two parts. First: honor what Allah teaches. Second: treat every person with respect and kindness, no matter what they're going through. Those two go together. We don't bully, we don't mock, and we also don't pretend to agree with what Islam doesn't.</p>
+  </div>
+
+  <div class="conversation">
+    <div class="label-row"><span class="badge">With Hiba</span><span class="section-title">Conversation</span></div>
+    <ol class="questions">
+      <li>If a classmate told you they identify as something different from how Allah created them, what would you say or do?</li>
+      <li>Have you heard anything at school about this that confused you, or felt off?</li>
+      <li>How do you treat someone with respect when you don't agree with all their choices? Can you think of any other situations in life that work the same way?</li>
+    </ol>
+  </div>
+
+  <div class="closing">
+    <div class="label-row"><span class="badge">Closing</span><span class="section-title">Reflect &middot; Dua</span></div>
+    <p>Reaffirm together: people are people, dignity for all, and Islam teaches what it teaches. The two aren't in conflict for us. Make a short dua for guidance for your family and for everyone navigating these questions.</p>
+  </div>
+  <p class="back-to-top"><a href="#top">Back to top</a></p>
+</article>
+
+<!-- ============== SESSION 4 ============== -->
+<article class="session" id="s4">
+  <p class="session-meta">Session 4 &middot; 15 to 20 minutes</p>
+  <h2>Consent and Decision Making</h2>
+
+  <div class="block pre-read">
+    <div class="label-row"><span class="badge">For Hiba</span><span class="section-title">Read This First</span></div>
+    <p>Salaam, Hiba. Today's topic is about consent and decisions. The school covers a "Sexual Behaviors Tree" that lists different physical activities and ranks them by risk. I'm not going to use that handout, because I don't think a list of activities ranked by risk is the right frame for you.</p>
+    <p>Instead, we'll talk about Islam's framework: that physical relationships have a place, and that place is marriage. We'll also talk about consent, because that matters in Islam too.</p>
+    <p>Before we sit down, think about: Why might Allah set limits on something? What good might come from those limits?</p>
+  </div>
+
+  <div class="block parent-only">
+    <div class="label-row"><span class="badge">Parent Only</span><span class="section-title">Your Prep</span></div>
+    <p><strong>What the school covers:</strong> School Day 4 introduces consent through scenarios, then uses the "Sexual Behaviors Tree" handout that lists specific sexual behaviors (often kissing, mutual masturbation, oral sex, vaginal sex, anal sex) and ranks them by relative risk of pregnancy and STIs. Consent is taught as a stand-alone concept applicable to any relationship the student chooses.</p>
+    <p><strong>Where the views differ:</strong> The school teaches consent as a stand-alone concept, then offers a menu of sexual acts ranked by physical risk. Islam puts consent inside the framework of marriage. The "menu" approach isn't one to endorse, at any age, outside of marriage.</p>
+  </div>
+
+  <div class="block read-aloud">
+    <div class="label-row"><span class="badge">With Hiba</span><span class="section-title">Open Together &middot; Read aloud</span></div>
+    <p>Hiba, in Islam, consent is real and it's serious. There's a famous story of a young woman named Khansa bint Khidham, whose father married her off without asking her. When she went to the Prophet (peace be upon him), he gave her the right to annul the marriage. So Islam has always taken women's consent seriously. Today let's talk about that, and about why Islam reserves physical relationships for marriage.</p>
+  </div>
+
+  <div class="block share-with">
+    <div class="label-row"><span class="badge">With Hiba</span><span class="section-title">Share This With Her</span></div>
+    <p>Hiba, in Islam, there are two things to know about today's topic.</p>
+    <p>First, consent matters, especially in marriage. The story I just told you about Khansa bint Khidham shows it: the Prophet (peace be upon him) annulled a marriage because the bride didn't want it. Islam doesn't allow forced marriage. Both people must agree, fully and freely.</p>
+    <p>Second, all physical romantic relationships are reserved for marriage. Allah says:</p>
+    <blockquote>
+      <p>"And do not approach unlawful sexual intercourse. Indeed, it is ever an immorality and is evil as a way."</p>
+      <span class="ref">Surah Al-Isra 17:32</span>
+    </blockquote>
+    <p>Notice the word "approach." Allah doesn't just say "don't do it." He says don't even approach it. That's a wider boundary, on purpose. Because the steps that lead up to something are easier to control than the moment itself.</p>
+    <p>Why does Allah give this limit? Because marriage protects the heart, the body, and the spirit at the same time. Outside of marriage, the same things that feel exciting can leave real damage. Allah's limits aren't restrictions for no reason. They're a form of protection, given by the One who knows us best.</p>
+  </div>
+
+  <div class="conversation">
+    <div class="label-row"><span class="badge">With Hiba</span><span class="section-title">Conversation</span></div>
+    <ol class="questions">
+      <li>Why do you think Allah reserves physical relationships for marriage?</li>
+      <li>If a friend at school talks about being in a "relationship" with someone, what does that word mean? What would you want it to mean?</li>
+      <li>Where else in life does consent matter, beyond romantic things?</li>
+    </ol>
+  </div>
+
+  <div class="closing">
+    <div class="label-row"><span class="badge">Closing</span><span class="section-title">Reflect &middot; Dua</span></div>
+    <p>Read Surah Al-Isra 17:32 together. Reflect: Allah's limits are a form of mercy (rahmah), not punishment.</p>
+  </div>
+  <p class="back-to-top"><a href="#top">Back to top</a></p>
+</article>
+
+<!-- ============== SESSION 5 ============== -->
+<article class="session" id="s5">
+  <p class="session-meta">Session 5 &middot; 15 to 20 minutes &middot; Short session</p>
+  <h2>Birth Control</h2>
+
+  <div class="block pre-read">
+    <div class="label-row"><span class="badge">For Hiba</span><span class="section-title">Read This First</span></div>
+    <p>Salaam, Hiba. Today's topic at school is birth control. This is information that mostly applies later, when someone is married. You don't need to learn it in detail right now.</p>
+    <p>The short version: Islam allows family planning within marriage. Outside of marriage, the topic doesn't really come up because the relationship doesn't either. That's why we'll keep this session brief.</p>
+  </div>
+
+  <div class="block parent-only">
+    <div class="label-row"><span class="badge">Parent Only</span><span class="section-title">Your Prep</span></div>
+    <p><strong>What the school covers:</strong> School Day 5 reviews FDA-approved birth control methods, including hormonal options, IUDs, condoms, and others. The framing assumes some students may be sexually active.</p>
+    <p><strong>Where the views differ:</strong> The school teaches contraception to 12-year-olds as if they may be sexually active. Islam's framework is different: this information has its place, but its place is closer to marriage, not now.</p>
+  </div>
+
+  <div class="block read-aloud">
+    <div class="label-row"><span class="badge">With Hiba</span><span class="section-title">Open Together &middot; Read aloud</span></div>
+    <p>Hiba, this is a short session. The school covers birth control methods. For you at 12, this is mostly information for later, in shaa Allah, when the time comes. The main point is simple: Islam allows family planning within marriage, and we'll talk about that more when it's relevant.</p>
+  </div>
+
+  <div class="block share-with">
+    <div class="label-row"><span class="badge">With Hiba</span><span class="section-title">Share This With Her</span></div>
+    <p>Hiba, here's the simple Islamic frame for this topic.</p>
+    <p>Within marriage, family planning is broadly allowed across mainstream Sunni schools. The basis is the practice of azl, withdrawal, in the time of the Prophet (peace be upon him). He was aware of it, and he didn't prohibit it. Different methods raise different scholarly discussions, especially permanent ones, but the basic permissibility within marriage is well established.</p>
+    <p>Outside of marriage, the topic doesn't really apply. Because the relationship it's connected to isn't part of the framework Islam gives us.</p>
+    <p>So this isn't something to study deeply right now. When the time comes, in shaa Allah, you'll have proper guidance from me, an imam if you want one, and your future spouse. For today, it's enough to know this: Islam isn't against thoughtful planning within marriage. It's a gift of wisdom, not a restriction.</p>
+  </div>
+
+  <div class="conversation">
+    <div class="label-row"><span class="badge">With Hiba</span><span class="section-title">Conversation</span></div>
+    <ol class="questions">
+      <li>Why do you think the school teaches this at 12?</li>
+      <li>Does it make sense that some topics are right for some ages and not others?</li>
+      <li>Is there anything you wonder about that we haven't talked about?</li>
+    </ol>
+  </div>
+
+  <div class="closing">
+    <div class="label-row"><span class="badge">Closing</span><span class="section-title">Reflect &middot; Dua</span></div>
+    <p>Reflect: not every topic needs to be fully understood at every age. Allah gives us what we need, when we need it.</p>
+  </div>
+  <p class="back-to-top"><a href="#top">Back to top</a></p>
+</article>
+
+<!-- ============== SESSION 6 ============== -->
+<article class="session" id="s6">
+  <p class="session-meta">Session 6 &middot; 15 to 20 minutes &middot; Heavier topic</p>
+  <h2>Pregnancy Options</h2>
+
+  <div class="block pre-read">
+    <div class="label-row"><span class="badge">For Hiba</span><span class="section-title">Read This First</span></div>
+    <p>Salaam, Hiba. Today's topic is harder, and I want to take it slowly with you. The school discusses options if a woman becomes pregnant, and one of those options is abortion.</p>
+    <p>Islam has clear teachings about life and how precious it is. Allah says in the Qur'an that whoever saves one life, it is as if they saved all of humanity. We're going to talk about what that means and how it shapes how Islam views these questions.</p>
+    <p>You don't need to think this all through alone. Just come and we'll walk through it.</p>
+  </div>
+
+  <div class="block parent-only">
+    <div class="label-row"><span class="badge">Parent Only</span><span class="section-title">Your Prep</span></div>
+    <p><strong>What the school covers:</strong> School Day 6 reviews the four legal pregnancy options in California: parenting, adoption, abortion, and (sometimes) safe surrender. The four are presented as morally equivalent personal choices, with the focus on California law rather than ethics.</p>
+    <p><strong>Where the views differ:</strong> The school presents the four options as morally equivalent. Islam doesn't see them that way. Parenting is honorable. Kafala (Islamic guardianship of orphans) is highly rewarded. Abortion is permitted only narrowly and is never a casual choice in Islamic teaching.</p>
+  </div>
+
+  <div class="block read-aloud">
+    <div class="label-row"><span class="badge">With Hiba</span><span class="section-title">Open Together &middot; Read aloud</span></div>
+    <p>Hiba, every life is precious in Islam. Allah says: "Whoever saves a life, it is as though he had saved all mankind." That's Surah Al-Ma'idah, ayah 32. That's how seriously Allah views the value of any single life. Today let's talk about that, and about how Islam views the topics the school is covering.</p>
+  </div>
+
+  <div class="block share-with">
+    <div class="label-row"><span class="badge">With Hiba</span><span class="section-title">Share This With Her</span></div>
+    <p>Hiba, in Islam, every single life matters. Allah doesn't put a small value on any of us. Listen:</p>
+    <blockquote>
+      <p>"Whoever kills a soul unless for a soul or for corruption in the land, it is as if he had slain all of mankind. And whoever saves a life, it is as if he had saved all of mankind."</p>
+      <span class="ref">Surah Al-Ma'idah 5:32</span>
+    </blockquote>
+    <p>Saving one life is like saving all of humanity. That's how Allah weighs a single human being. So when the school presents options for a pregnancy as if all four are equal, Islam doesn't see them that way.</p>
+    <p>Parenting is honorable. Caring for an orphan, what Islam calls kafala, is highly rewarded. The Prophet (peace be upon him) said he and the one who cares for an orphan will be like two fingers in Paradise, and he held two fingers up together to show how close.</p>
+    <p>Abortion is different. Most Sunni scholars hold that ensoulment, when the soul enters the body, happens at 120 days. Before that, scholars vary, but most still discourage abortion outside clear necessity. After 120 days, abortion is generally not allowed unless the mother's life is at risk; some scholars also allow it for severe fetal abnormalities or in cases of rape. The default in Islam is strong: protect life.</p>
+    <p>This isn't because Islam is harsh. It's because every life Allah brings into existence is precious to Him.</p>
+  </div>
+
+  <div class="conversation">
+    <div class="label-row"><span class="badge">With Hiba</span><span class="section-title">Conversation</span></div>
+    <ol class="questions">
+      <li>The Qur'an says saving one life is like saving all of humanity. What is that telling us about how Allah sees a single human being?</li>
+      <li>Have you ever heard anyone talk about this topic casually? How does the Islamic view sit with you?</li>
+      <li>What does it mean to care for someone else's child as your own?</li>
+    </ol>
+  </div>
+
+  <div class="closing">
+    <div class="label-row"><span class="badge">Closing</span><span class="section-title">Reflect &middot; Dua</span></div>
+    <p>Make a dua for protection of all life and for those facing hard situations. Reflect: Islam isn't harsh on this topic. It's protective.</p>
+  </div>
+  <p class="back-to-top"><a href="#top">Back to top</a></p>
+</article>
+
+<!-- ============== SESSION 7 ============== -->
+<article class="session" id="s7">
+  <p class="session-meta">Session 7 &middot; 15 to 20 minutes</p>
+  <h2>STIs and Health</h2>
+
+  <div class="block pre-read">
+    <div class="label-row"><span class="badge">For Hiba</span><span class="section-title">Read This First</span></div>
+    <p>Salaam, Hiba. Today's topic is sexually transmitted infections. This is health information, and Islam values your health. I want you to know about it, but at the right time and in the right frame.</p>
+    <p>Here's something interesting: Islam's framework around marriage actually protects against most of these infections naturally. We'll talk about why.</p>
+    <p>Before we sit down, think about: Why would the rules around relationships also be rules about health?</p>
+  </div>
+
+  <div class="block parent-only">
+    <div class="label-row"><span class="badge">Parent Only</span><span class="section-title">Your Prep</span></div>
+    <p><strong>What the school covers:</strong> School Day 7 covers HIV and other STIs, how they're transmitted and tested for, and how to reduce risk. It includes a teacher condom demonstration, plus discussion of internal condoms, dental dams, and gloves.</p>
+    <p><strong>Where the views differ:</strong> The school takes a harm-reduction approach: assume sexual activity will happen, teach how to reduce risk. Islam takes a preventive approach: teach the framework that prevents the risks in the first place. Both care about health. They differ on the path.</p>
+  </div>
+
+  <div class="block read-aloud">
+    <div class="label-row"><span class="badge">With Hiba</span><span class="section-title">Open Together &middot; Read aloud</span></div>
+    <p>Hiba, Islam teaches us to care for our bodies. Allah gave us this body as an amanah, a trust. Knowing about health, including infections, is part of being responsible. Islam's framework around marriage actually protects against most of these illnesses, and that's not a coincidence. Today let's talk about why.</p>
+  </div>
+
+  <div class="block share-with">
+    <div class="label-row"><span class="badge">With Hiba</span><span class="section-title">Share This With Her</span></div>
+    <p>Hiba, Islam values your health. One of the higher objectives of Islamic law, what scholars call maqasid al-shariah, is the preservation of life and health. So learning about diseases that can hurt the body, including sexually transmitted infections, is part of being responsible.</p>
+    <p>Here's something worth noticing. Islam's framework around marriage actually protects against most of these illnesses naturally. Why? Because most STIs spread through behaviors that Islam doesn't permit in the first place.</p>
+    <p>And there's more wisdom in this. Pre-marital health awareness is part of how Muslims approach marriage. Many families today ask future spouses for health screenings before the wedding, and that's a sound Islamic practice. The Prophet (peace be upon him) emphasized awareness and care in choosing a spouse.</p>
+    <p>So when you hear at school about all the precautions to take, just notice: Islam's path is preventive, not just protective. The rules around relationships are also rules about health. They're connected on purpose. Allah's wisdom often works on more than one level at once.</p>
+  </div>
+
+  <div class="conversation">
+    <div class="label-row"><span class="badge">With Hiba</span><span class="section-title">Conversation</span></div>
+    <ol class="questions">
+      <li>Why do you think Islam connects relationship rules and health?</li>
+      <li>If you marry one day, in shaa Allah, why might it matter to know your spouse's health history before the wedding?</li>
+      <li>What's something else in Islam that makes more sense to you when you understand the why behind it?</li>
+    </ol>
+  </div>
+
+  <div class="closing">
+    <div class="label-row"><span class="badge">Closing</span><span class="section-title">Reflect &middot; Dua</span></div>
+    <p>Reflect: Islam's rules aren't arbitrary. There's wisdom behind every limit, even when we don't see it at first.</p>
+  </div>
+  <p class="back-to-top"><a href="#top">Back to top</a></p>
+</article>
+
+<!-- ============== SESSION 8 ============== -->
+<article class="session" id="s8">
+  <p class="session-meta">Session 8 &middot; 15 to 20 minutes</p>
+  <h2>Relationships</h2>
+
+  <div class="block pre-read">
+    <div class="label-row"><span class="badge">For Hiba</span><span class="section-title">Read This First</span></div>
+    <p>Salaam, Hiba. Today is about relationships: what makes them healthy, what makes them unhealthy, and what to look out for. This is a great topic for Islam, because the Qur'an describes what a healthy marriage looks like, and that picture is beautiful.</p>
+    <p>Before we talk, think about: Have you ever seen two people whose relationship looked like real love and care? Maybe your grandparents, an aunt and uncle, anyone. We'll start there.</p>
+  </div>
+
+  <div class="block parent-only">
+    <div class="label-row"><span class="badge">Parent Only</span><span class="section-title">Your Prep</span></div>
+    <p><strong>What the school covers:</strong> School Day 8 discusses healthy, unhealthy, and abusive relationships, using video content from the One Love Foundation and clips about how media romanticizes relationships. The scenarios typically include same-sex couples treated as equivalent.</p>
+    <p><strong>Where the views differ:</strong> The school's healthy versus unhealthy framework is largely good and aligns with Islamic values. The point of difference is the underlying assumption that any consenting relationship is fine. Islam's frame is that the only romantic relationship is marriage, between a man and a woman, with mutual rights and responsibilities.</p>
+  </div>
+
+  <div class="block read-aloud">
+    <div class="label-row"><span class="badge">With Hiba</span><span class="section-title">Open Together &middot; Read aloud</span></div>
+    <p>Hiba, the Qur'an describes a marriage as a place of sakinah, which means tranquility, mawaddah, which means love, and rahmah, which means mercy. Allah created spouses to find peace in each other. That's the picture Islam puts in front of us. Today I want to talk about what healthy relationships actually look like, what to look for in a future spouse, and what red flags to watch out for.</p>
+  </div>
+
+  <div class="block share-with">
+    <div class="label-row"><span class="badge">With Hiba</span><span class="section-title">Share This With Her</span></div>
+    <p>Hiba, Islam paints a beautiful picture of what marriage should look like. Listen:</p>
+    <blockquote>
+      <p>"And among His signs is that He created for you from yourselves mates that you may find tranquility in them; and He placed between you affection and mercy. Indeed in that are signs for a people who give thought."</p>
+      <span class="ref">Surah Ar-Rum 30:21</span>
+    </blockquote>
+    <p>Three things in that ayah. Sakinah, tranquility. Mawaddah, love and affection. Rahmah, mercy. A peaceful home, a loving partner, and mercy when things get hard. That's what Allah wants for spouses.</p>
+    <p>The Prophet (peace be upon him) gave a clear rule for choosing a spouse. He said when someone comes asking for marriage and you find their deen and their character good, accept them. Deen first. Why? Because everything else, looks, money, status, can change. Character and faith are what carry a marriage through real life.</p>
+    <p>For you, this is far in the future, in shaa Allah. But it helps to know now what you're looking for. A man who loves Allah, who is kind, who is honest, who treats women well. The opposite, someone who is harsh, controlling, dishonest, or careless about deen, those are red flags, no matter how charming they seem.</p>
+    <p>And one more thing. If a marriage is ever abusive, Islam doesn't tell a woman to stay. She has the right of khula, to initiate divorce. No one in Islam is asked to stay in harm.</p>
+  </div>
+
+  <div class="conversation">
+    <div class="label-row"><span class="badge">With Hiba</span><span class="section-title">Conversation</span></div>
+    <ol class="questions">
+      <li>The Qur'an says marriage should bring tranquility, love, and mercy. What does tranquility in a marriage look like to you?</li>
+      <li>If you imagine a future husband one day, in shaa Allah, what kind of character would you want him to have?</li>
+      <li>What are some red flags you'd want to notice in any relationship, including friendships?</li>
+    </ol>
+  </div>
+
+  <div class="closing">
+    <div class="label-row"><span class="badge">Closing</span><span class="section-title">Reflect &middot; Dua</span></div>
+    <p>Pray together that Allah grants Hiba, when the time comes, a spouse who brings her peace and helps her grow closer to Him.</p>
+  </div>
+  <p class="back-to-top"><a href="#top">Back to top</a></p>
+</article>
+
+<!-- ============== SESSION 9 ============== -->
+<article class="session" id="s9">
+  <p class="session-meta">Session 9 &middot; 15 to 20 minutes</p>
+  <h2>Body Image</h2>
+
+  <div class="block pre-read">
+    <div class="label-row"><span class="badge">For Hiba</span><span class="section-title">Read This First</span></div>
+    <p>Salaam, Hiba. Today is about body image: how you see yourself, and how you compare yourself to others. Islam has so much to say about this. The short version: Allah made you with care, and your worth has nothing to do with how you look.</p>
+    <p>Before we talk, think about: When do you feel most confident in yourself? Is it because of how you look, or something else?</p>
+  </div>
+
+  <div class="block parent-only">
+    <div class="label-row"><span class="badge">Parent Only</span><span class="section-title">Your Prep</span></div>
+    <p><strong>What the school covers:</strong> School Day 9 discusses different elements that influence body image: media, peers, family, culture. The content is generally healthy and aligned with what most parents want their kids to hear.</p>
+    <p><strong>Where the views differ:</strong> One area of strong alignment. The school's healthy body image content matches most of what Islam teaches. The Islamic frame just adds depth: it grounds healthy body image in worship and Allah's design, not just self-esteem on its own.</p>
+  </div>
+
+  <div class="block read-aloud">
+    <div class="label-row"><span class="badge">With Hiba</span><span class="section-title">Open Together &middot; Read aloud</span></div>
+    <p>Hiba, Allah created humans in the best of forms. Surah At-Tin says it directly: "We have certainly created man in the best of stature." That isn't about a specific look. It's about Allah's design. Today I want to talk about how Islam frees you from comparing yourself to anyone.</p>
+  </div>
+
+  <div class="block share-with">
+    <div class="label-row"><span class="badge">With Hiba</span><span class="section-title">Share This With Her</span></div>
+    <p>Hiba, Allah has something powerful to say to you about how you see yourself. Listen:</p>
+    <blockquote>
+      <p>"We have certainly created man in the best of stature."</p>
+      <span class="ref">Surah At-Tin 95:4</span>
+    </blockquote>
+    <p>The best of stature, by Allah's design. Not one body type. Not one specific look. The best, by Him.</p>
+    <p>And here's where Islam frees you completely:</p>
+    <blockquote>
+      <p>"Indeed, the most noble of you in the sight of Allah is the most righteous of you."</p>
+      <span class="ref">Surah Al-Hujurat 49:13</span>
+    </blockquote>
+    <p>The most noble in Allah's sight isn't the most beautiful, the most popular, or the most followed. It's the most righteous. The one closest to Him in character.</p>
+    <p>That's why hijab, when you understand it, is freeing. It shifts attention away from how you look and toward who you are. Caring for your body, eating well, exercising, sleeping enough, all of that is sunnah. But obsessing over how you look compared to others, that's not from our deen. Your worth was set by Allah long before any opinion could find you.</p>
+  </div>
+
+  <div class="conversation">
+    <div class="label-row"><span class="badge">With Hiba</span><span class="section-title">Conversation</span></div>
+    <ol class="questions">
+      <li>Have you ever compared yourself to someone on social media? What did that feel like, in your body and in your heart?</li>
+      <li>What's something about you that has nothing to do with appearance that you really like?</li>
+      <li>How might hijab, when you understand it, actually free you?</li>
+    </ol>
+  </div>
+
+  <div class="closing">
+    <div class="label-row"><span class="badge">Closing</span><span class="section-title">Reflect &middot; Dua</span></div>
+    <p>Reflect: your worth was set by Allah long before anyone else's opinion of you existed. No one can raise it or lower it.</p>
+  </div>
+  <p class="back-to-top"><a href="#top">Back to top</a></p>
+</article>
+
+<!-- ============== SESSION 10 ============== -->
+<article class="session" id="s10">
+  <p class="session-meta">Session 10 &middot; 15 to 20 minutes &middot; Heavier topic</p>
+  <h2>Sexual Safety</h2>
+
+  <div class="block pre-read">
+    <div class="label-row"><span class="badge">For Hiba</span><span class="section-title">Read This First</span></div>
+    <p>Salaam, Hiba. Today's topic is harder, but really important. It's about how to stay safe and what to do if anyone ever harms you or tries to.</p>
+    <p>Islam is very clear: anyone who harms a child or a woman has done a great wrong, and the person who is harmed is never at fault. Ever. I want you to know who to come to and what to do, no matter what. I'm with you on this completely.</p>
+  </div>
+
+  <div class="block parent-only">
+    <div class="label-row"><span class="badge">Parent Only</span><span class="section-title">Your Prep</span></div>
+    <p><strong>What the school covers:</strong> School Day 10 defines sexual harassment, sexual assault, rape, sex trafficking, and sextortion. Includes videos on stopping sextortion and keeping yourself safe, plus a sex trafficking awareness brochure. This is content that genuinely matters for a 12-year-old.</p>
+    <p><strong>Where the views differ:</strong> Another area of strong alignment. The school's safety content is genuinely useful. The Islamic frame deepens it: not just "this is illegal," but "this is a violation Allah condemns severely, and you have full rights as a survivor to protection and support."</p>
+  </div>
+
+  <div class="block read-aloud">
+    <div class="label-row"><span class="badge">With Hiba</span><span class="section-title">Open Together &middot; Read aloud</span></div>
+    <p>Hiba, before anything else: if anyone ever does something wrong to you, or makes you uncomfortable, or pressures you, or sends you something inappropriate, or threatens you, you tell me. Right away. I will protect you. You are never in trouble for telling me. Ever. Islam takes the safety of girls and women extremely seriously, and so do I. Today we're going to talk about how to recognize when something isn't right, what to do, and who you can always come to.</p>
+  </div>
+
+  <div class="block share-with">
+    <div class="label-row"><span class="badge">With Hiba</span><span class="section-title">Share This With Her</span></div>
+    <p>Hiba, in Islam, anyone who harms a child or a woman has done a great wrong, what the Qur'an calls zulm. The person who is harmed is never at fault. Ever.</p>
+    <p>Allah commands us to stand for justice, even when it's hard:</p>
+    <blockquote>
+      <p>"O you who have believed, be persistently standing firm in justice, witnesses for Allah, even if it be against yourselves or parents and relatives."</p>
+      <span class="ref">Surah An-Nisa 4:135</span>
+    </blockquote>
+    <p>Standing for justice means even speaking up against family members or against ourselves if we did wrong. So Allah is asking us to take harm to others very seriously.</p>
+    <p>There's also the story of Prophet Yusuf (peace be upon him). A woman tried to assault him, and he refused. Then he was falsely accused. Allah protected him and the truth came out. The principle is clear: the abuser bears the wrong, not the one who was harmed. Always.</p>
+    <p>So if anything ever happens, or even feels off, you come to me. No matter what it is, no matter how small or how big, no matter who is involved. You will never be in trouble for telling me. That is a promise.</p>
+  </div>
+
+  <div class="conversation">
+    <div class="label-row"><span class="badge">With Hiba</span><span class="section-title">Conversation</span></div>
+    <ol class="questions">
+      <li>Who are the people you'd come to if anything ever felt wrong, no matter how small or how big? Let's name them out loud.</li>
+      <li>If a friend ever told you something happened to her, what would you say to her?</li>
+      <li>Have you heard the term "sextortion"? What would you do if anyone online ever tried to make you do something with photos or videos, or threatened you?</li>
+    </ol>
+  </div>
+
+  <div class="closing">
+    <div class="label-row"><span class="badge">Closing</span><span class="section-title">Reflect &middot; Dua</span></div>
+    <p>Make a clear commitment together: Hiba can come to you with anything, anytime, no matter what, with no fear of being in trouble. Make a dua for Allah's protection over her and over all children.</p>
+  </div>
+  <p class="back-to-top"><a href="#top">Back to top</a></p>
+</article>
+
+<!-- ============== SESSION 11 ============== -->
+<article class="session" id="s11">
+  <p class="session-meta">Session 11 &middot; 15 to 20 minutes</p>
+  <h2>Communication and Decision Making</h2>
+
+  <div class="block pre-read">
+    <div class="label-row"><span class="badge">For Hiba</span><span class="section-title">Read This First</span></div>
+    <p>Salaam, Hiba. Today is about communicating well and making good decisions. One big skill is knowing how to say no when something doesn't feel right, and saying it without losing yourself.</p>
+    <p>The Prophet (peace be upon him) chose his companions carefully, and so should you. Before we talk, think about: Have you ever said no to something even when it was hard? How did it feel afterward?</p>
+  </div>
+
+  <div class="block parent-only">
+    <div class="label-row"><span class="badge">Parent Only</span><span class="section-title">Your Prep</span></div>
+    <p><strong>What the school covers:</strong> School Day 11 covers communication and trust in relationships, refusal and rejection skills (saying no, dealing with pressure), and goal-setting through a "My Super Future" handout. Most of this content is actively useful.</p>
+    <p><strong>Where the views differ:</strong> Mostly aligned. The Islamic frame just adds the company-of-companions principle and reframes refusal as a form of worship and self-respect, not just a social skill.</p>
+  </div>
+
+  <div class="block read-aloud">
+    <div class="label-row"><span class="badge">With Hiba</span><span class="section-title">Open Together &middot; Read aloud</span></div>
+    <p>Hiba, saying no is a strength. The Prophet (peace be upon him) told us that the company we keep affects who we become. He compared a good companion to a perfume seller, where you take on a good scent just from being near them, and a bad companion to a blacksmith, where you might get burned, or come away smelling like smoke. Today I want to talk about how to choose company well and how to say no with strength when you need to.</p>
+  </div>
+
+  <div class="block share-with">
+    <div class="label-row"><span class="badge">With Hiba</span><span class="section-title">Share This With Her</span></div>
+    <p>Hiba, the Prophet (peace be upon him) said something important about who we keep close:</p>
+    <blockquote>
+      <p>"A person is on the religion of his close friend, so each of you should look at who he takes as a friend."</p>
+      <span class="ref">Hadith narrated by Abu Hurayra</span>
+    </blockquote>
+    <p>Choosing good company is sunnah. The friends you spend the most time with shape who you become, more than you might realize.</p>
+    <p>Saying no to things you shouldn't do isn't awkward. It's strong. Allah even promises in the Qur'an that whoever is mindful of Him, He will make a way out for them. Refusal isn't loss. It's protection.</p>
+    <p>So today let's also practice. If a friend ever pressures you to do something you know isn't right, simple is better. You don't have to lecture them. Phrases like "I don't do that," or "My family doesn't roll like that," or "Not my thing," said with confidence, work. You don't owe anyone an explanation for protecting yourself.</p>
+  </div>
+
+  <div class="conversation">
+    <div class="label-row"><span class="badge">With Hiba</span><span class="section-title">Conversation</span></div>
+    <ol class="questions">
+      <li>Who are the people whose company helps you be a better Muslim and a better person? Who are the ones who don't?</li>
+      <li>If a friend pressured you to do something you didn't want to do, what could you say? Let's actually practice a few phrases out loud.</li>
+      <li>Where do you imagine yourself five years from now? Ten years from now?</li>
+    </ol>
+  </div>
+
+  <div class="closing">
+    <div class="label-row"><span class="badge">Closing</span><span class="section-title">Reflect &middot; Dua</span></div>
+    <p>Reflect on the perfume seller and blacksmith analogy. Make a small commitment together: think about your circle of friends this week, and notice how you feel after time with each person.</p>
+  </div>
+  <p class="back-to-top"><a href="#top">Back to top</a></p>
+</article>
+
+<!-- ============== SESSION 12 ============== -->
+<article class="session" id="s12">
+  <p class="session-meta">Session 12 &middot; 15 to 20 minutes</p>
+  <h2>Review and Closing</h2>
+
+  <div class="block pre-read">
+    <div class="label-row"><span class="badge">For Hiba</span><span class="section-title">Read This First</span></div>
+    <p>Salaam, Hiba. We've made it to the end. Today is a review, and a chance for you to come back to anything still on your mind. No subject is off limits.</p>
+    <p>I'm proud of you for doing this with me. Bring whatever questions you have, including the ones you didn't want to ask before.</p>
+  </div>
+
+  <div class="block parent-only">
+    <div class="label-row"><span class="badge">Parent Only</span><span class="section-title">Your Prep</span></div>
+    <p><strong>What the school covers:</strong> School Day 12 reviews the topics from Lessons 1 through 11. Since Hiba is opting out of those lessons, this session is a chance to consolidate what you've covered at home and open the door for any lingering questions.</p>
+    <p><strong>Where the views differ:</strong> N/A for this session. It's a closing reflection.</p>
+  </div>
+
+  <div class="block read-aloud">
+    <div class="label-row"><span class="badge">With Hiba</span><span class="section-title">Open Together &middot; Read aloud</span></div>
+    <p>Hiba, alhamdulillah, we did it. Twelve sessions on big topics. I hope you feel like you can come to me with anything, anytime. Today let's just talk: what stuck with you, what didn't quite make sense, what you want to come back to. There's no test at the end of this.</p>
+  </div>
+
+  <div class="block share-with">
+    <div class="label-row"><span class="badge">With Hiba</span><span class="section-title">Share This With Her</span></div>
+    <p>Hiba, Allah promises us guidance for every step of our lives. We don't have to figure everything out at 12, or at 22, or even at 52. We grow in our understanding through life. Through asking. Through learning from parents, from community, from imams and scholars, and most of all from the Qur'an and the Sunnah.</p>
+    <p>The Prophet (peace be upon him) said: "Seeking knowledge is an obligation upon every Muslim." That doesn't end at any age. It goes on for life.</p>
+    <p>Most importantly, this conversation between us never closes. Whatever comes up next year, or in five years, or in twenty years, you can always come back to me. I'll always make space for you. Bismillah, that's a promise.</p>
+  </div>
+
+  <div class="conversation">
+    <div class="label-row"><span class="badge">With Hiba</span><span class="section-title">Conversation</span></div>
+    <ol class="questions">
+      <li>What's one thing from these sessions that surprised you?</li>
+      <li>Is there anything you wished we'd talked about that we didn't?</li>
+      <li>What's one question you want to come back to when you're a little older?</li>
+    </ol>
+  </div>
+
+  <div class="closing">
+    <div class="label-row"><span class="badge">Closing</span><span class="section-title">Reflect &middot; Dua</span></div>
+    <p>Make a dua together. Thank Allah for these conversations. Reaffirm the promise: this conversation never closes. Hiba can always come back to you, and Allah is always with both of you.</p>
+  </div>
+  <p class="back-to-top"><a href="#top">Back to top</a></p>
+</article>
+
+<div class="footer-note">
+  Prepared as a home companion to the IUSD Teen Talk curriculum.<br>
+  Adjust freely to fit your family's tone and pace.
+</div>
+
+</div>
+</body>
+</html>

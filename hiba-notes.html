@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notes for Hiba</title>
+<style>
+  :root {
+    --ink: #2a2418;
+    --ink-soft: #5a4f30;
+    --paper: #fffbf2;
+    --warm: #fef6e4;
+    --warm-deep: #fbeac8;
+    --accent: #8a6a1a;
+    --accent-soft: #f3e6c4;
+    --rule: #e6d8a8;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Charter", "Iowan Old Style", "Georgia", serif;
+    font-size: 19px;
+    line-height: 1.7;
+  }
+
+  .layout {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 48px 28px 96px;
+  }
+
+  header.cover {
+    text-align: center;
+    padding: 56px 20px 48px;
+    margin-bottom: 32px;
+    border-bottom: 1px dashed var(--rule);
+  }
+
+  header.cover h1 {
+    font-size: 36px;
+    margin: 0 0 12px;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    color: var(--accent);
+  }
+
+  header.cover .sub {
+    color: var(--ink-soft);
+    font-style: italic;
+    font-size: 18px;
+    margin: 0;
+  }
+
+  .welcome {
+    background: var(--warm);
+    border-left: 4px solid var(--warm-deep);
+    padding: 24px 28px;
+    border-radius: 6px;
+    margin: 32px 0;
+  }
+
+  .welcome p { margin: 0 0 12px; }
+  .welcome p:last-child { margin-bottom: 0; }
+
+  .toc {
+    background: var(--accent-soft);
+    padding: 24px 28px;
+    border-radius: 8px;
+    margin: 32px 0 56px;
+  }
+
+  .toc h2 {
+    margin: 0 0 14px;
+    font-size: 17px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+  }
+
+  .toc ol {
+    margin: 0;
+    padding-left: 22px;
+  }
+
+  .toc li {
+    margin-bottom: 8px;
+  }
+
+  .toc a {
+    text-decoration: none;
+    color: var(--ink);
+  }
+
+  .toc a:hover { text-decoration: underline; }
+
+  .note {
+    background: var(--warm);
+    border-left: 4px solid var(--warm-deep);
+    padding: 28px 32px;
+    border-radius: 6px;
+    margin: 56px 0 32px;
+  }
+
+  .note .label-row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+
+  .note .day {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .note h2 {
+    font-size: 24px;
+    margin: 0;
+    color: var(--ink);
+    letter-spacing: -0.005em;
+  }
+
+  .note p { margin: 0 0 14px; }
+  .note p:last-child { margin-bottom: 0; }
+
+  .back-to-top {
+    text-align: right;
+    margin-top: 14px;
+    font-size: 14px;
+  }
+
+  .back-to-top a {
+    text-decoration: none;
+    color: var(--ink-soft);
+  }
+
+  .footer-note {
+    margin-top: 80px;
+    padding-top: 32px;
+    border-top: 1px dashed var(--rule);
+    font-size: 15px;
+    color: var(--ink-soft);
+    text-align: center;
+    font-style: italic;
+  }
+
+  /* Mobile */
+  @media (max-width: 600px) {
+    body { font-size: 18px; }
+    .layout { padding: 32px 18px 64px; }
+    header.cover h1 { font-size: 28px; }
+    header.cover { padding: 28px 12px 24px; margin-bottom: 24px; }
+    .note { padding: 22px 22px; }
+    .note h2 { font-size: 20px; }
+    .welcome, .toc { padding: 20px 22px; }
+  }
+
+  @media print {
+    body { background: white; }
+    .layout { padding: 0; max-width: none; }
+    .note { page-break-before: always; box-shadow: none; }
+    .toc { page-break-after: always; }
+    .back-to-top { display: none; }
+    a { color: inherit; text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+<div class="layout" id="top">
+
+<header class="cover">
+  <h1>Notes for Hiba</h1>
+  <p class="sub">A short read before each of our talks together</p>
+</header>
+
+<div class="welcome">
+  <p>Salaam, Hiba.</p>
+  <p>Over the next two weeks, we're going to have twelve short conversations together. Each one is about something you're hearing about at school, and I want to talk it through with you first, in our own way.</p>
+  <p>Before each of our sit-downs, read the short note here for that day. It'll only take a few minutes. It'll tell you what we're going to talk about and give you a few things to think about. There's no test, no wrong answer, and any question you have is one I want to hear.</p>
+  <p>I love you. Let's go.</p>
+</div>
+
+<nav class="toc">
+  <h2>Our 12 Talks</h2>
+  <ol>
+    <li><a href="#d1">Introduction and Values</a></li>
+    <li><a href="#d2">Anatomy and Conception</a></li>
+    <li><a href="#d3">Identities</a></li>
+    <li><a href="#d4">Consent and Decision Making</a></li>
+    <li><a href="#d5">Birth Control</a></li>
+    <li><a href="#d6">Pregnancy Options</a></li>
+    <li><a href="#d7">STIs and Health</a></li>
+    <li><a href="#d8">Relationships</a></li>
+    <li><a href="#d9">Body Image</a></li>
+    <li><a href="#d10">Sexual Safety</a></li>
+    <li><a href="#d11">Communication and Decision Making</a></li>
+    <li><a href="#d12">Review and Closing</a></li>
+  </ol>
+</nav>
+
+<!-- Day 1 -->
+<article class="note" id="d1">
+  <div class="label-row"><span class="day">Day 1</span></div>
+  <h2>Introduction and Values</h2>
+  <p>Salaam, Hiba. Over the next two weeks, I'm going to do twelve short conversations with you. Each one is about something you're hearing about at school, and I want to talk about it with you first, in a way that fits with our deen.</p>
+  <p>Today's topic is values: what they are, and where we get them from. Before we sit down, take one minute and think about: What's something you really care about? Where do you think that came from?</p>
+  <p>One promise from me: there's no test, no wrong answer, and any question you have is one I want to hear.</p>
+  <p class="back-to-top"><a href="#top">Back to top</a></p>
+</article>
+
+<!-- Day 2 -->
+<article class="note" id="d2">
+  <div class="label-row"><span class="day">Day 2</span></div>
+  <h2>Anatomy and Conception</h2>
+  <p>Salaam, Hiba. Today's topic is how Allah designed our bodies and how new life begins. This might feel a little awkward, and that's okay. Bodies are something Allah created with care, and learning about them is part of understanding His creation.</p>
+  <p>Here's a thought to bring with you: the Qur'an actually describes how a baby develops, in Surah Al-Mu'minun. That description was revealed 1400 years ago, and modern science describes the same stages today.</p>
+  <p>Before we talk, think about: What's something about how the body works that fascinates you?</p>
+  <p class="back-to-top"><a href="#top">Back to top</a></p>
+</article>
+
+<!-- Day 3 -->
+<article class="note" id="d3">
+  <div class="label-row"><span class="day">Day 3</span></div>
+  <h2>Identities</h2>
+  <p>Salaam, Hiba. Today's topic is harder, and I want to take this one slowly with you. At school, kids are being taught about gender identity and sexual orientation in a way that's different from how Islam frames it.</p>
+  <p>One thing I want you to know going in: Islam teaches respect for every single person. We don't make fun of anyone, we don't bully anyone, and we don't look down on anyone. At the same time, I want you to understand what Allah teaches and why.</p>
+  <p>Don't worry about figuring this all out before we talk. Just come with whatever questions you have.</p>
+  <p class="back-to-top"><a href="#top">Back to top</a></p>
+</article>
+
+<!-- Day 4 -->
+<article class="note" id="d4">
+  <div class="label-row"><span class="day">Day 4</span></div>
+  <h2>Consent and Decision Making</h2>
+  <p>Salaam, Hiba. Today's topic is about consent and decisions. The school covers a "Sexual Behaviors Tree" that lists different physical activities and ranks them by risk. I'm not going to use that handout, because I don't think a list of activities ranked by risk is the right frame for you.</p>
+  <p>Instead, we'll talk about Islam's framework: that physical relationships have a place, and that place is marriage. We'll also talk about consent, because that matters in Islam too.</p>
+  <p>Before we sit down, think about: Why might Allah set limits on something? What good might come from those limits?</p>
+  <p class="back-to-top"><a href="#top">Back to top</a></p>
+</article>
+
+<!-- Day 5 -->
+<article class="note" id="d5">
+  <div class="label-row"><span class="day">Day 5</span></div>
+  <h2>Birth Control</h2>
+  <p>Salaam, Hiba. Today's topic at school is birth control. This is information that mostly applies later, when someone is married. You don't need to learn it in detail right now.</p>
+  <p>The short version: Islam allows family planning within marriage. Outside of marriage, the topic doesn't really come up because the relationship doesn't either. That's why we'll keep this session brief.</p>
+  <p class="back-to-top"><a href="#top">Back to top</a></p>
+</article>
+
+<!-- Day 6 -->
+<article class="note" id="d6">
+  <div class="label-row"><span class="day">Day 6</span></div>
+  <h2>Pregnancy Options</h2>
+  <p>Salaam, Hiba. Today's topic is harder, and I want to take it slowly with you. The school discusses options if a woman becomes pregnant, and one of those options is abortion.</p>
+  <p>Islam has clear teachings about life and how precious it is. Allah says in the Qur'an that whoever saves one life, it is as if they saved all of humanity. We're going to talk about what that means and how it shapes how Islam views these questions.</p>
+  <p>You don't need to think this all through alone. Just come and we'll walk through it.</p>
+  <p class="back-to-top"><a href="#top">Back to top</a></p>
+</article>
+
+<!-- Day 7 -->
+<article class="note" id="d7">
+  <div class="label-row"><span class="day">Day 7</span></div>
+  <h2>STIs and Health</h2>
+  <p>Salaam, Hiba. Today's topic is sexually transmitted infections. This is health information, and Islam values your health. I want you to know about it, but at the right time and in the right frame.</p>
+  <p>Here's something interesting: Islam's framework around marriage actually protects against most of these infections naturally. We'll talk about why.</p>
+  <p>Before we sit down, think about: Why would the rules around relationships also be rules about health?</p>
+  <p class="back-to-top"><a href="#top">Back to top</a></p>
+</article>
+
+<!-- Day 8 -->
+<article class="note" id="d8">
+  <div class="label-row"><span class="day">Day 8</span></div>
+  <h2>Relationships</h2>
+  <p>Salaam, Hiba. Today is about relationships: what makes them healthy, what makes them unhealthy, and what to look out for. This is a great topic for Islam, because the Qur'an describes what a healthy marriage looks like, and that picture is beautiful.</p>
+  <p>Before we talk, think about: Have you ever seen two people whose relationship looked like real love and care? Maybe your grandparents, an aunt and uncle, anyone. We'll start there.</p>
+  <p class="back-to-top"><a href="#top">Back to top</a></p>
+</article>
+
+<!-- Day 9 -->
+<article class="note" id="d9">
+  <div class="label-row"><span class="day">Day 9</span></div>
+  <h2>Body Image</h2>
+  <p>Salaam, Hiba. Today is about body image: how you see yourself, and how you compare yourself to others. Islam has so much to say about this. The short version: Allah made you with care, and your worth has nothing to do with how you look.</p>
+  <p>Before we talk, think about: When do you feel most confident in yourself? Is it because of how you look, or something else?</p>
+  <p class="back-to-top"><a href="#top">Back to top</a></p>
+</article>
+
+<!-- Day 10 -->
+<article class="note" id="d10">
+  <div class="label-row"><span class="day">Day 10</span></div>
+  <h2>Sexual Safety</h2>
+  <p>Salaam, Hiba. Today's topic is harder, but really important. It's about how to stay safe and what to do if anyone ever harms you or tries to.</p>
+  <p>Islam is very clear: anyone who harms a child or a woman has done a great wrong, and the person who is harmed is never at fault. Ever. I want you to know who to come to and what to do, no matter what. I'm with you on this completely.</p>
+  <p class="back-to-top"><a href="#top">Back to top</a></p>
+</article>
+
+<!-- Day 11 -->
+<article class="note" id="d11">
+  <div class="label-row"><span class="day">Day 11</span></div>
+  <h2>Communication and Decision Making</h2>
+  <p>Salaam, Hiba. Today is about communicating well and making good decisions. One big skill is knowing how to say no when something doesn't feel right, and saying it without losing yourself.</p>
+  <p>The Prophet (peace be upon him) chose his companions carefully, and so should you. Before we talk, think about: Have you ever said no to something even when it was hard? How did it feel afterward?</p>
+  <p class="back-to-top"><a href="#top">Back to top</a></p>
+</article>
+
+<!-- Day 12 -->
+<article class="note" id="d12">
+  <div class="label-row"><span class="day">Day 12</span></div>
+  <h2>Review and Closing</h2>
+  <p>Salaam, Hiba. We've made it to the end. Today is a review, and a chance for you to come back to anything still on your mind. No subject is off limits.</p>
+  <p>I'm proud of you for doing this with me. Bring whatever questions you have, including the ones you didn't want to ask before.</p>
+  <p class="back-to-top"><a href="#top">Back to top</a></p>
+</article>
+
+<div class="footer-note">
+  Made with love, for Hiba.
+</div>
+
+</div>
+</body>
+</html>
